@@ -359,8 +359,6 @@ function MsuCappuccino(){
     <filter id="msuBubbles" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="3.2" numOctaves="1" seed="11"/><feColorMatrix values="0 0 0 0 .97  0 0 0 0 .9  0 0 0 0 .78  0 0 0 9 -5.6"/><feComposite in2="SourceGraphic" operator="in"/></filter>
     {/* Gentle mottling across the crema. */}
     <filter id="msuMottle" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".35 1.2" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .19  0 0 0 0 .08  0 0 0 1.6 -.75"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-    <filter id="msuSoft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation=".6"/></filter>
-    <filter id="msuSofter" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="1.4"/></filter>
     <clipPath id="msuMouth"><ellipse cx="56" cy="18" rx="37.2" ry="10.1"/></clipPath>
     <clipPath id="msuLiquid"><ellipse cx="56" cy="20.2" rx="36.3" ry="9.6"/></clipPath>
     <clipPath id="msuBodyClip"><path d="M16 18L21.5 78A34.5 9.3 0 0 0 90.5 78L96 18Z"/></clipPath>
@@ -371,14 +369,14 @@ function MsuCappuccino(){
    <ellipse cx="56" cy="87.6" rx="52.6" ry="12.9" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth=".7"/>
    <ellipse cx="56" cy="87" rx="37" ry="9.4" fill="url(#msuWell)"/>
    <ellipse cx="56" cy="87.4" rx="37" ry="9.4" fill="none" stroke="#c9c2b4" strokeWidth=".9"/>
-   <ellipse cx="59" cy="85.6" rx="36" ry="8.2" fill="#1e1a12" opacity=".2" filter="url(#msuSofter)"/>
-   <ellipse cx="57" cy="84.6" rx="33" ry="6.4" fill="#120d07" opacity=".3" filter="url(#msuSoft)"/>
+   <ellipse cx="59" cy="85.6" rx="36" ry="8.2" fill="#1e1a12" opacity=".2"/>
+   <ellipse cx="57" cy="84.6" rx="33" ry="6.4" fill="#120d07" opacity=".3"/>
    {/* Where the foot meets the well: a thin dark line, so the mug sits rather than floats. */}
-   <path d="M22.5 79A34 8.8 0 0 0 89.5 79" fill="none" stroke="#0b0806" strokeOpacity=".55" strokeWidth="1.6" filter="url(#msuSoft)"/>
+   <path d="M22.5 79A34 8.8 0 0 0 89.5 79" fill="none" stroke="#0b0806" strokeOpacity=".55" strokeWidth="1.6"/>
    {/* Handle: a rounded loop, lit along its top. */}
    <path d="M91.5 30C110 29 112 46 104 56C98.5 63 93 64 89.5 63" fill="none" stroke="url(#msuHandle)" strokeWidth="8.6" strokeLinecap="round"/>
    <path d="M93 29.6C106 30 108.5 41 104.5 49" fill="none" stroke="#7fb7a0" strokeOpacity=".55" strokeWidth="1.4" strokeLinecap="round"/>
-   <path d="M95.5 35.4C102.5 37 103 47.5 98 54.5" fill="none" stroke="#051a14" strokeOpacity=".35" strokeWidth="2" strokeLinecap="round" filter="url(#msuSoft)"/>
+   <path d="M95.5 35.4C102.5 37 103 47.5 98 54.5" fill="none" stroke="#051a14" strokeOpacity=".35" strokeWidth="2" strokeLinecap="round"/>
    {/* Body. */}
    <path d="M16 18L21.5 78A34.5 9.3 0 0 0 90.5 78L96 18Z" fill="url(#msuBody)"/>
    <g clipPath="url(#msuBodyClip)">
@@ -387,8 +385,8 @@ function MsuCappuccino(){
     {/* Lines on a cylinder seen from above bow downward toward the sides. */}
     <FlatText viewBox="0 0 120 104" markup={`<defs><path id="a1" d="M25 47Q56 58 87 47"/><path id="a2" d="M29 60Q56 70 83 60"/></defs><text font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="15.5" fill="#efe9dc" fill-opacity=".95" letter-spacing=".4"><textPath href="#a1" startOffset="50%" text-anchor="middle">MSU</textPath></text><text font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="5.6" fill="#d6e3dc" fill-opacity=".9" letter-spacing="1.2"><textPath href="#a2" startOffset="50%" text-anchor="middle">SPARTANS</textPath></text>`}/>
     {/* Sheen: a broad soft band and one crisp window reflection. */}
-    <path d="M37 20L39 82" stroke="#fff" strokeOpacity=".09" strokeWidth="9" filter="url(#msuSofter)"/>
-    <path d="M81 22L78.5 76" stroke="#fff" strokeOpacity=".14" strokeWidth="5" strokeLinecap="round" filter="url(#msuSoft)"/>
+    <path d="M37 20L39 82" stroke="#fff" strokeOpacity=".09" strokeWidth="9"/>
+    <path d="M81 22L78.5 76" stroke="#fff" strokeOpacity=".14" strokeWidth="5" strokeLinecap="round"/>
     <path d="M84.2 24L82.2 66" stroke="#fff" strokeOpacity=".55" strokeWidth="1" strokeLinecap="round"/>
    </g>
    {/* Lip, then the mouth: the inside wall and the coffee a little below the rim. */}
@@ -403,18 +401,18 @@ function MsuCappuccino(){
      <ellipse cx="56" cy="20.4" rx="35.4" ry="9.1" fill="#fff" filter="url(#msuMottle)" opacity=".7"/>
      <ellipse cx="56" cy="20.4" rx="35.4" ry="9.1" fill="#fff" filter="url(#msuBubbles)" opacity=".55"/>
      {/* The heart, lying in the foam: halo, a soft outer edge, the body, a faint inner ring and the pull-through. */}
-     <ellipse cx="56" cy="20.6" rx="24" ry="6" fill="url(#msuHalo)" opacity=".7" filter="url(#msuSoft)"/>
+     <ellipse cx="56" cy="20.6" rx="24" ry="6" fill="url(#msuHalo)" opacity=".7"/>
      <g transform="translate(56 20.5) scale(1.12 .3)">
-      <path d={heart} fill="#ecd9b8" opacity=".55" filter="url(#msuSoft)" transform="scale(1.06)"/>
+      <path d={heart} fill="#ecd9b8" opacity=".55" transform="scale(1.06)"/>
       <path d={heart} fill="url(#msuHeart)"/>
       <path d="M0-10C.4-2 .2 6 0 12.5" fill="none" stroke="#c39a6c" strokeOpacity=".45" strokeWidth="1.1" strokeLinecap="round"/>
      </g>
      {/* A soft sheen on the far side of the surface. */}
-     <ellipse cx="44" cy="15.6" rx="11" ry="1.6" fill="#fff" opacity=".22" filter="url(#msuSoft)"/>
+     <ellipse cx="44" cy="15.6" rx="11" ry="1.6" fill="#fff" opacity=".22"/>
     </g>
     </g>
     {/* The near wall hides the front edge of the coffee in a little shade. */}
-    <ellipse cx="56" cy="30.2" rx="38" ry="4" fill="#2a1a0c" opacity=".25" filter="url(#msuSoft)"/>
+    <ellipse cx="56" cy="30.2" rx="38" ry="4" fill="#2a1a0c" opacity=".25"/>
    </g>
    {/* Lip edges: bright along the back, a fine glaze line at the front, a specular glint. */}
    <path d="M17 17.4A39 10.4 0 0 1 95 17.4" fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth=".8"/>
@@ -431,11 +429,11 @@ function Lamp({on=true,disco=false,onToggle}:{on?:boolean;disco?:boolean;onToggl
     <linearGradient id="lampShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#141312"/><stop offset=".55" stopColor="#3c3a38"/><stop offset=".78" stopColor="#5a5754"/><stop offset="1" stopColor="#1c1b1a"/></linearGradient>
     <linearGradient id="lampBase" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#121212"/><stop offset=".62" stopColor="#3d3b39"/><stop offset=".8" stopColor="#6a6763"/><stop offset="1" stopColor="#1a1919"/></linearGradient>
     <radialGradient id="lampInner" cx=".5" cy=".9" r=".9"><stop offset="0" stopColor="#fff3cf"/><stop offset=".5" stopColor="#e9c98a"/><stop offset="1" stopColor="#8c7450"/></radialGradient>
-    <filter id="lampBlur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+    <radialGradient id="lampShadowG"><stop offset=".35" stopColor="#1c1a19" stopOpacity=".36"/><stop offset="1" stopColor="#1c1a19" stopOpacity="0"/></radialGradient>
    </defs>
    <g transform="translate(200 0) scale(-1 1)">
    <path d="M168 301Q186 307 208 298T245 301" fill="none" stroke="#292522" strokeWidth="2.3" strokeLinecap="round"/>
-   <ellipse className="dhLampShadow" cx="124" cy="308" rx="52" ry="8" fill="#1c1a19" opacity=".38" filter="url(#lampBlur)"/>
+   <ellipse className="dhLampShadow" cx="124" cy="308" rx="58" ry="13" fill="url(#lampShadowG)"/>
    <ellipse cx="150" cy="298" rx="39" ry="10" fill="#141414"/><ellipse cx="150" cy="294" rx="38" ry="8" fill="url(#lampBase)"/><ellipse cx="150" cy="292" rx="30" ry="5" fill="#3a3836"/><path d="M160 288.5a30 5 0 0 0 18 -1.6" stroke="#9b978f" strokeOpacity=".7" fill="none"/>
    <path d="M150 292L126 176L64 104" fill="none" stroke="#3a3836" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round"/>
    <path d="M160 290L137 176L73 103" fill="none" stroke="#242423" strokeWidth="4"/><path d="M152 282L131 182L69 111" fill="none" stroke="#797772" strokeWidth="1"/>

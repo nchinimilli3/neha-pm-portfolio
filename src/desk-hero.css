@@ -434,7 +434,7 @@
 .dhProgress[data-chapter="0"] b:nth-child(1),.dhProgress[data-chapter="1"] b:nth-child(2),.dhProgress[data-chapter="2"] b:nth-child(3),.dhProgress[data-chapter="3"] b:nth-child(4){opacity:1;transform:none}
 .dhRail{position:relative;width:120px;height:14px;cursor:pointer}
 .dhRail::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:2px;background:rgba(58,49,42,.18)}
-.dhRail i{position:absolute;left:0;right:0;top:6px;height:2px;transform:scaleX(var(--p,0));transform-origin:0 50%;border-radius:2px;background:#b0452f}
+.dhRail i{will-change:transform;position:absolute;left:0;right:0;top:6px;height:2px;transform:scaleX(var(--p,0));transform-origin:0 50%;border-radius:2px;background:#b0452f}
 .dhRail em{position:absolute;top:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(58,49,42,.35)}
 .dhSkip{border:0;background:rgba(58,49,42,.08);color:inherit;font:inherit;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;overflow:hidden;max-width:140px;transition:background .15s,opacity .25s,max-width .35s cubic-bezier(.3,.7,.2,1),padding .35s,margin .35s,visibility .35s}
 .dhSkip:hover{background:rgba(58,49,42,.16)}
