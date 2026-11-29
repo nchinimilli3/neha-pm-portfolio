@@ -3303,3 +3303,7 @@ main.casePage.isSkim section.caseLead>.toolLogoSection{display:none!important}
 /* Safety net for "reduce motion": any loop or transition a section forgot to opt out of
    jumps to its end state instead of playing. Sections that handle it themselves are unaffected. */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* Below-hero sections skip layout and paint while off screen: the desk zoom stopped re-layering them every frame. */
+.homePage>:not(.dhTrack){contain-intrinsic-size:auto 900px}
+.homePage.cvOn>:not(.dhTrack){content-visibility:auto}

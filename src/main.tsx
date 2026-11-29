@@ -463,6 +463,11 @@ function Home({openCase,onChangeView}){
    if(early){window.removeEventListener('touchstart',go);window.removeEventListener('scroll',go)}}},[rest]);
  // Paused animation by animation: an attribute with an `… *` rule restyled the whole section
  // each time it crossed the edge, and a fast scroll crossed several at once (half-drawn sections).
+ // Off-screen sections skip rendering (.cvOn), but only after each has drawn once: their
+ // remembered heights keep anchor targets and the scroll length true.
+ useEffect(()=>{if(!rest)return;const m=document.querySelector('.homePage');let r=0,live=true;
+  // After the fonts: a height remembered before them stayed short until scrolled into view.
+  document.fonts.ready.then(()=>{if(live)r=requestAnimationFrame(()=>{r=requestAnimationFrame(()=>m?.classList.add('cvOn'))})});return()=>{live=false;cancelAnimationFrame(r)}},[rest]);
  useEffect(()=>{const secs=document.querySelectorAll<HTMLElement>('.homePage>section:not(#top)');if(!secs.length)return;
   const held=new Map<Element,Animation[]>();
   const io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;

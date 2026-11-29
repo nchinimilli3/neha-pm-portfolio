@@ -1,4 +1,4 @@
-.eduDiplomaWall{margin:0 0 8px;color:#283d32}
+.eduDiplomaWall{margin:0;color:#283d32}
 .eduDiplomaPair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,58px);align-items:start;padding:4px 15px 0}
 .eduDiplomaStudy{position:relative;min-width:0;padding-top:54px}
 .eduDiploma-scm{margin-top:22px}

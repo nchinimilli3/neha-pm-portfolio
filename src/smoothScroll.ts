@@ -37,7 +37,8 @@ export function glideToHash(hash:string){
  const t=hashTarget(hash);if(!t)return false;
  const l=getLenis(),from=l?l.scroll:window.scrollY,d=t.y-from,vh=window.innerHeight;
  if(Math.abs(d)>vh*1.5){const near=t.y-Math.sign(d)*vh;if(l){l.resize();l.scrollTo(near,{immediate:true,force:true})}else window.scrollTo(0,near)}
- glideTo(t.y,{duration:.8});
+ // Off-screen sections render as the glide reaches them and can shift the target: re-aim once.
+ glideTo(t.y,{duration:.8,onComplete:()=>{const y=hashTarget(hash)?.y;if(y!=null&&Math.abs(y-(getLenis()?.scroll??window.scrollY))>1)glideTo(y,{duration:.3})}});
  return true;
 }
 
