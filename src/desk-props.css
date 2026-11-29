@@ -118,6 +118,7 @@
 @keyframes dhDrip{0%{opacity:.9;transform:translateY(0)}100%{opacity:.6;transform:translateY(30px)}}
 
 /* Hold the cup: the steam writes "hi", holds a beat, then drifts apart. */
+.dhCappa.isHi .dhSteam{opacity:0}
 .dhSteamHi{position:absolute;left:18px;top:-74px;width:60px;height:70px;overflow:visible;pointer-events:none}
 .dhSteamHi{filter:drop-shadow(0 0 2px #8a6a4a59)}
 .dhSteamHi path{fill:none;stroke:#fffdf8;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;filter:blur(1.1px);animation:dhHi 2.9s ease-in-out both}

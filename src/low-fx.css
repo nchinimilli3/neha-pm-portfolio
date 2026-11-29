@@ -4,6 +4,7 @@
    look-alike. Blend modes become plain translucent layers, animated blurs go, and the
    frosted glass becomes solid glass. The room reads the same; it just costs a fraction
    to draw. */
+html.lowFx .dhSteam path{filter:none}
 html.lowFx :is(.dhMenuBar,.dhToast,.dhDock,.sfHint){-webkit-backdrop-filter:none;backdrop-filter:none}
 html.lowFx .dhMenuBar{background:rgba(246,242,236,.88)}
 html.lowFx .dhToast{background:rgba(246,242,236,.94)}
