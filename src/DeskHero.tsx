@@ -260,48 +260,49 @@ function GoldenGateView(){
 }
 
 function CanonAE1({onShoot}:{onShoot:()=>void}){
+ const u=React.useId().replace(/:/g,'');
  // Canon AE-1 Program with the FD 50mm f/1.8: black body, chrome top plate, the prism hump.
  return <button type="button" className="dhCamera dh3d" tabIndex={-1} data-tip="Say cheese" onClick={onShoot} aria-label="Take a photo with the Canon AE-1 Program">
   <svg viewBox="0 0 200 150" aria-hidden="true">
    <defs>
-    <linearGradient id="aeChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f4f4f2"/><stop offset=".45" stopColor="#c9c9c6"/><stop offset=".55" stopColor="#e9e9e6"/><stop offset="1" stopColor="#9d9d9a"/></linearGradient>
-    <linearGradient id="aeChromeV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#a9a9a6"/><stop offset=".35" stopColor="#f1f1ee"/><stop offset=".7" stopColor="#c4c4c1"/><stop offset="1" stopColor="#8f8f8c"/></linearGradient>
-    <pattern id="aeLeather" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#1b1b1c"/><circle cx="1.5" cy="1.5" r=".7" fill="#262628"/></pattern>
-    <linearGradient id="aeBarrel" x1="0" y1="0" x2="1" y2=".8"><stop stopColor="#57585a"/><stop offset=".2" stopColor="#191a1c"/><stop offset=".6" stopColor="#070809"/><stop offset="1" stopColor="#323337"/></linearGradient>
-    <radialGradient id="aeGlass" cx=".4" cy=".35" r=".7"><stop offset="0" stopColor="#6d7fb8"/><stop offset=".25" stopColor="#2b2f55"/><stop offset=".6" stopColor="#101118"/><stop offset="1" stopColor="#050506"/></radialGradient>
+    <linearGradient id={`aeChrome${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f4f4f2"/><stop offset=".45" stopColor="#c9c9c6"/><stop offset=".55" stopColor="#e9e9e6"/><stop offset="1" stopColor="#9d9d9a"/></linearGradient>
+    <linearGradient id={`aeChromeV${u}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#a9a9a6"/><stop offset=".35" stopColor="#f1f1ee"/><stop offset=".7" stopColor="#c4c4c1"/><stop offset="1" stopColor="#8f8f8c"/></linearGradient>
+    <pattern id={`aeLeather${u}`} width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#1b1b1c"/><circle cx="1.5" cy="1.5" r=".7" fill="#262628"/></pattern>
+    <linearGradient id={`aeBarrel${u}`} x1="0" y1="0" x2="1" y2=".8"><stop stopColor="#57585a"/><stop offset=".2" stopColor="#191a1c"/><stop offset=".6" stopColor="#070809"/><stop offset="1" stopColor="#323337"/></linearGradient>
+    <radialGradient id={`aeGlass${u}`} cx=".4" cy=".35" r=".7"><stop offset="0" stopColor="#6d7fb8"/><stop offset=".25" stopColor="#2b2f55"/><stop offset=".6" stopColor="#101118"/><stop offset="1" stopColor="#050506"/></radialGradient>
    </defs>
    <path d="M14 118Q100 140 186 118" fill="none" stroke="#060607" strokeWidth="7"/>
    {/* top plate, dials, prism */}
    <path d="M88 7V3H113V7M92 3V0H109V3" fill="#55565a" stroke="#bdbdbb" strokeWidth="1.2"/>
-   <rect x="22" y="30" width="22" height="10" rx="2" fill="url(#aeChromeV)"/><rect x="26" y="25" width="14" height="6" rx="2" fill="#1b1b1c"/>
-   <rect x="148" y="28" width="28" height="12" rx="3" fill="url(#aeChromeV)"/><rect x="140" y="33" width="10" height="6" rx="2" fill="#2a2a2b"/>
-   <circle cx="132" cy="36" r="4" fill="url(#aeChromeV)" stroke="#6b6b69" strokeWidth=".6"/>
-   <path d="M62 40L74 10Q76 6 81 6H119Q124 6 126 10L138 40Z" fill="url(#aeChrome)" stroke="#8a8a87" strokeWidth=".6"/>
+   <rect x="22" y="30" width="22" height="10" rx="2" fill={`url(#aeChromeV${u})`}/><rect x="26" y="25" width="14" height="6" rx="2" fill="#1b1b1c"/>
+   <rect x="148" y="28" width="28" height="12" rx="3" fill={`url(#aeChromeV${u})`}/><rect x="140" y="33" width="10" height="6" rx="2" fill="#2a2a2b"/>
+   <circle cx="132" cy="36" r="4" fill={`url(#aeChromeV${u})`} stroke="#6b6b69" strokeWidth=".6"/>
+   <path d="M62 40L74 10Q76 6 81 6H119Q124 6 126 10L138 40Z" fill={`url(#aeChrome${u})`} stroke="#8a8a87" strokeWidth=".6"/>
    <FlatText viewBox="0 0 200 150" markup={`<text x="100" y="31" text-anchor="middle" font-family="'Times New Roman',Georgia,serif" font-weight="700" font-size="13" fill="#161616" letter-spacing="-.2" transform="translate(100 0) scale(1.06 1) translate(-100 0)">Canon</text>`}/>
-   <rect x="8" y="40" width="184" height="14" rx="4" fill="url(#aeChrome)" stroke="#8a8a87" strokeWidth=".6"/>
+   <rect x="8" y="40" width="184" height="14" rx="4" fill={`url(#aeChrome${u})`} stroke="#8a8a87" strokeWidth=".6"/>
    <FlatText viewBox="0 0 200 150" markup={`<text x="20" y="50.5" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-style="italic" font-size="7.4" fill="#161616">AE-1</text><text x="40" y="50.5" font-family="Helvetica,Arial,sans-serif" font-size="5.2" fill="#161616" letter-spacing="1">PROGRAM</text>`}/>
    {/* The right return and raised top plate make the body a solid casting. */}
    <path d="M192 44L198 49V118L192 124Z" fill="#0c0d0e" stroke="#525355" strokeWidth=".6"/>
-   <path d="M8 40L15 35H64L62 40ZM138 40L135 35H183L192 40Z" fill="url(#aeChromeV)"/>
+   <path d="M8 40L15 35H64L62 40ZM138 40L135 35H183L192 40Z" fill={`url(#aeChromeV${u})`}/>
    {/* body */}
-   <rect x="8" y="52" width="184" height="72" rx="7" fill="url(#aeLeather)"/>
+   <rect x="8" y="52" width="184" height="72" rx="7" fill={`url(#aeLeather${u})`}/>
    <rect x="8" y="52" width="184" height="72" rx="7" fill="none" stroke="#000" strokeOpacity=".5"/>
-   <rect x="8" y="116" width="184" height="10" rx="5" fill="url(#aeChrome)" opacity=".9"/>
+   <rect x="8" y="116" width="184" height="10" rx="5" fill={`url(#aeChrome${u})`} opacity=".9"/>
    <rect x="158" y="60" width="16" height="7" rx="2" fill="#2d2d2f" stroke="#555" strokeWidth=".5"/>
-   <rect x="2" y="56" width="7" height="6" rx="1.5" fill="url(#aeChromeV)"/><rect x="191" y="56" width="7" height="6" rx="1.5" fill="url(#aeChromeV)"/>
-   <circle cx="28" cy="75" r="6" fill="url(#aeChromeV)"/><path d="M28 74l-3 17" stroke="#b9b9b6" strokeWidth="3"/>
+   <rect x="2" y="56" width="7" height="6" rx="1.5" fill={`url(#aeChromeV${u})`}/><rect x="191" y="56" width="7" height="6" rx="1.5" fill={`url(#aeChromeV${u})`}/>
+   <circle cx="28" cy="75" r="6" fill={`url(#aeChromeV${u})`}/><path d="M28 74l-3 17" stroke="#b9b9b6" strokeWidth="3"/>
    {[16,184].map(x=><g key={x}><circle cx={x} cy="47" r="1.5" fill="#686868"/><path d={`M${x-1} 47h2`} stroke="#d9d9d4" strokeWidth=".5"/></g>)}
    <ellipse cx="103" cy="95" rx="39" ry="36" fill="#070708"/>
    {/* A projecting lens barrel: rear mount behind the offset front ring. */}
-   <circle cx="103" cy="89" r="38" fill="url(#aeChromeV)"/>
-   <path d="M68 81C63 102 75 126 99 126C123 126 138 107 138 85L135 78C131 58 72 58 68 81Z" fill="url(#aeBarrel)"/>
+   <circle cx="103" cy="89" r="38" fill={`url(#aeChromeV${u})`}/>
+   <path d="M68 81C63 102 75 126 99 126C123 126 138 107 138 85L135 78C131 58 72 58 68 81Z" fill={`url(#aeBarrel${u})`}/>
    <path d="M72 104Q103 129 131 104M73 108Q103 132 128 109" fill="none" stroke="#747478" strokeOpacity=".35" strokeWidth=".8"/>
    {/* FD 50mm f/1.8 */}
    <circle cx="100" cy="90" r="35" fill="#101011"/>
    <circle cx="100" cy="90" r="35" fill="none" stroke="#2c2c2e" strokeWidth="5" strokeDasharray="1.4 1.4"/>
-   <circle cx="100" cy="90" r="28.5" fill="#18181a" stroke="url(#aeChromeV)" strokeWidth="2.2"/>
+   <circle cx="100" cy="90" r="28.5" fill="#18181a" stroke={`url(#aeChromeV${u})`} strokeWidth="2.2"/>
    <circle cx="100" cy="90" r="22.2" fill="#030406" stroke="#6a6870" strokeWidth=".7"/>
-   <circle cx="100" cy="90" r="21" fill="url(#aeGlass)"/>
+   <circle cx="100" cy="90" r="21" fill={`url(#aeGlass${u})`}/>
    <path d="M99 81l8 3 3 8-6 7-9-1-5-8 4-7Z" fill="#03050b" opacity=".7"/><path d="M85 82q11-13 23-4" stroke="#98aecb" strokeOpacity=".4" fill="none"/>
    <circle cx="100" cy="90" r="13.5" fill="none" stroke="#3a4274" strokeOpacity=".7"/>
    <path d="M85 75L94 72L99 82L89 86Z" fill="#dbeaf6" opacity=".22"/>
@@ -313,6 +314,7 @@ function CanonAE1({onShoot}:{onShoot:()=>void}){
 }
 
 function MsuCappuccino(){
+ const u=React.useId().replace(/:/g,'');
  // Cappuccino in an MSU mug on a saucer, with a latte-art heart. Click for a sip.
  // Drawn from a reference photo of a cappuccino seen from about 30° above: a thick cream
  // lip with the inside wall showing at the back; crema with a dark meniscus, fine pale
@@ -341,47 +343,47 @@ function MsuCappuccino(){
   <svg viewBox="0 0 120 104" aria-hidden="true">
    <defs>
     {/* Glaze: a cylinder lit from the front left, satin rather than glossy. */}
-    <linearGradient id="msuBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#0a2a21"/><stop offset=".12" stopColor="#153f33"/><stop offset=".38" stopColor="#23604d"/><stop offset=".55" stopColor="#2b6f5a"/><stop offset=".78" stopColor="#1a4d3f"/><stop offset=".93" stopColor="#0f3329"/><stop offset="1" stopColor="#0a261e"/></linearGradient>
-    <linearGradient id="msuShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity=".18"/><stop offset=".14" stopColor="#000" stopOpacity="0"/><stop offset=".72" stopColor="#000" stopOpacity="0"/><stop offset="1" stopColor="#000" stopOpacity=".38"/></linearGradient>
-    <linearGradient id="msuBounce" x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stopColor="#f3e7d2" stopOpacity="0"/><stop offset="1" stopColor="#f3e7d2" stopOpacity=".2"/></linearGradient>
-    <linearGradient id="msuHandle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2f7560"/><stop offset=".45" stopColor="#1b4f41"/><stop offset="1" stopColor="#0b2d24"/></linearGradient>
+    <linearGradient id={`msuBody${u}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#0a2a21"/><stop offset=".12" stopColor="#153f33"/><stop offset=".38" stopColor="#23604d"/><stop offset=".55" stopColor="#2b6f5a"/><stop offset=".78" stopColor="#1a4d3f"/><stop offset=".93" stopColor="#0f3329"/><stop offset="1" stopColor="#0a261e"/></linearGradient>
+    <linearGradient id={`msuShade${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity=".18"/><stop offset=".14" stopColor="#000" stopOpacity="0"/><stop offset=".72" stopColor="#000" stopOpacity="0"/><stop offset="1" stopColor="#000" stopOpacity=".38"/></linearGradient>
+    <linearGradient id={`msuBounce${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stopColor="#f3e7d2" stopOpacity="0"/><stop offset="1" stopColor="#f3e7d2" stopOpacity=".2"/></linearGradient>
+    <linearGradient id={`msuHandle${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2f7560"/><stop offset=".45" stopColor="#1b4f41"/><stop offset="1" stopColor="#0b2d24"/></linearGradient>
     {/* Porcelain saucer: bright at the back, cooler toward the front edge. */}
-    <radialGradient id="msuSaucer" cx=".4" cy=".25" r=".85"><stop offset="0" stopColor="#fdfcf8"/><stop offset=".55" stopColor="#efebe2"/><stop offset="1" stopColor="#d6d0c4"/></radialGradient>
-    <radialGradient id="msuWell" cx=".45" cy=".35" r=".7"><stop offset="0" stopColor="#f7f4ec"/><stop offset="1" stopColor="#e0dacd"/></radialGradient>
+    <radialGradient id={`msuSaucer${u}`} cx=".4" cy=".25" r=".85"><stop offset="0" stopColor="#fdfcf8"/><stop offset=".55" stopColor="#efebe2"/><stop offset="1" stopColor="#d6d0c4"/></radialGradient>
+    <radialGradient id={`msuWell${u}`} cx=".45" cy=".35" r=".7"><stop offset="0" stopColor="#f7f4ec"/><stop offset="1" stopColor="#e0dacd"/></radialGradient>
     {/* Cream lip and inside wall. */}
-    <linearGradient id="msuLip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#e2dccd"/><stop offset=".35" stopColor="#fbf8f0"/><stop offset=".75" stopColor="#f4efe3"/><stop offset="1" stopColor="#d9d2c2"/></linearGradient>
-    <linearGradient id="msuWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f6f1e4"/><stop offset=".6" stopColor="#ddd4c1"/><stop offset="1" stopColor="#b9ae98"/></linearGradient>
+    <linearGradient id={`msuLip${u}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#e2dccd"/><stop offset=".35" stopColor="#fbf8f0"/><stop offset=".75" stopColor="#f4efe3"/><stop offset="1" stopColor="#d9d2c2"/></linearGradient>
+    <linearGradient id={`msuWall${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f6f1e4"/><stop offset=".6" stopColor="#ddd4c1"/><stop offset="1" stopColor="#b9ae98"/></linearGradient>
     {/* Crema: dark where it meets the wall, warm tan toward the middle. */}
-    <radialGradient id="msuCrema" cx=".5" cy=".46" r=".54"><stop offset="0" stopColor="#c89a66"/><stop offset=".55" stopColor="#a8773f"/><stop offset=".86" stopColor="#7d4f24"/><stop offset="1" stopColor="#4d2e14"/></radialGradient>
-    <radialGradient id="msuHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#e9cfa6" stopOpacity=".95"/><stop offset=".6" stopColor="#d7b283" stopOpacity=".55"/><stop offset="1" stopColor="#c69a66" stopOpacity="0"/></radialGradient>
-    <radialGradient id="msuHeart" cx=".5" cy=".4" r=".6"><stop offset="0" stopColor="#fffcf5"/><stop offset=".75" stopColor="#fbf2e2"/><stop offset="1" stopColor="#f0dfc2"/></radialGradient>
+    <radialGradient id={`msuCrema${u}`} cx=".5" cy=".46" r=".54"><stop offset="0" stopColor="#c89a66"/><stop offset=".55" stopColor="#a8773f"/><stop offset=".86" stopColor="#7d4f24"/><stop offset="1" stopColor="#4d2e14"/></radialGradient>
+    <radialGradient id={`msuHalo${u}`} cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#e9cfa6" stopOpacity=".95"/><stop offset=".6" stopColor="#d7b283" stopOpacity=".55"/><stop offset="1" stopColor="#c69a66" stopOpacity="0"/></radialGradient>
+    <radialGradient id={`msuHeart${u}`} cx=".5" cy=".4" r=".6"><stop offset="0" stopColor="#fffcf5"/><stop offset=".75" stopColor="#fbf2e2"/><stop offset="1" stopColor="#f0dfc2"/></radialGradient>
     {/* Fine pale bubbles: sparse points pulled out of high-frequency noise. */}
-    <filter id="msuBubbles" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="3.2" numOctaves="1" seed="11"/><feColorMatrix values="0 0 0 0 .97  0 0 0 0 .9  0 0 0 0 .78  0 0 0 9 -5.6"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id={`msuBubbles${u}`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="3.2" numOctaves="1" seed="11"/><feColorMatrix values="0 0 0 0 .97  0 0 0 0 .9  0 0 0 0 .78  0 0 0 9 -5.6"/><feComposite in2="SourceGraphic" operator="in"/></filter>
     {/* Gentle mottling across the crema. */}
-    <filter id="msuMottle" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".35 1.2" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .19  0 0 0 0 .08  0 0 0 1.6 -.75"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-    <clipPath id="msuMouth"><ellipse cx="56" cy="18" rx="37.2" ry="10.1"/></clipPath>
-    <clipPath id="msuLiquid"><ellipse cx="56" cy="20.2" rx="36.3" ry="9.6"/></clipPath>
-    <clipPath id="msuBodyClip"><path d="M16 18L21.5 78A34.5 9.3 0 0 0 90.5 78L96 18Z"/></clipPath>
+    <filter id={`msuMottle${u}`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".35 1.2" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .19  0 0 0 0 .08  0 0 0 1.6 -.75"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <clipPath id={`msuMouth${u}`}><ellipse cx="56" cy="18" rx="37.2" ry="10.1"/></clipPath>
+    <clipPath id={`msuLiquid${u}`}><ellipse cx="56" cy="20.2" rx="36.3" ry="9.6"/></clipPath>
+    <clipPath id={`msuBodyClip${u}`}><path d="M16 18L21.5 78A34.5 9.3 0 0 0 90.5 78L96 18Z"/></clipPath>
    </defs>
    {/* Saucer: underside edge, top, the well, and the mug's contact shadow in it. */}
    <ellipse cx="56" cy="89.6" rx="53.5" ry="13.4" fill="#b9b2a5"/>
-   <ellipse cx="56" cy="88" rx="53.5" ry="13.4" fill="url(#msuSaucer)"/>
+   <ellipse cx="56" cy="88" rx="53.5" ry="13.4" fill={`url(#msuSaucer${u})`}/>
    <ellipse cx="56" cy="87.6" rx="52.6" ry="12.9" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth=".7"/>
-   <ellipse cx="56" cy="87" rx="37" ry="9.4" fill="url(#msuWell)"/>
+   <ellipse cx="56" cy="87" rx="37" ry="9.4" fill={`url(#msuWell${u})`}/>
    <ellipse cx="56" cy="87.4" rx="37" ry="9.4" fill="none" stroke="#c9c2b4" strokeWidth=".9"/>
    <ellipse cx="59" cy="85.6" rx="36" ry="8.2" fill="#1e1a12" opacity=".2"/>
    <ellipse cx="57" cy="84.6" rx="33" ry="6.4" fill="#120d07" opacity=".3"/>
    {/* Where the foot meets the well: a thin dark line, so the mug sits rather than floats. */}
    <path d="M22.5 79A34 8.8 0 0 0 89.5 79" fill="none" stroke="#0b0806" strokeOpacity=".55" strokeWidth="1.6"/>
    {/* Handle: a rounded loop, lit along its top. */}
-   <path d="M91.5 30C110 29 112 46 104 56C98.5 63 93 64 89.5 63" fill="none" stroke="url(#msuHandle)" strokeWidth="8.6" strokeLinecap="round"/>
+   <path d="M91.5 30C110 29 112 46 104 56C98.5 63 93 64 89.5 63" fill="none" stroke={`url(#msuHandle${u})`} strokeWidth="8.6" strokeLinecap="round"/>
    <path d="M93 29.6C106 30 108.5 41 104.5 49" fill="none" stroke="#7fb7a0" strokeOpacity=".55" strokeWidth="1.4" strokeLinecap="round"/>
    <path d="M95.5 35.4C102.5 37 103 47.5 98 54.5" fill="none" stroke="#051a14" strokeOpacity=".35" strokeWidth="2" strokeLinecap="round"/>
    {/* Body. */}
-   <path d="M16 18L21.5 78A34.5 9.3 0 0 0 90.5 78L96 18Z" fill="url(#msuBody)"/>
-   <g clipPath="url(#msuBodyClip)">
-    <rect x="10" y="10" width="92" height="82" fill="url(#msuShade)"/>
-    <rect x="10" y="10" width="92" height="82" fill="url(#msuBounce)"/>
+   <path d="M16 18L21.5 78A34.5 9.3 0 0 0 90.5 78L96 18Z" fill={`url(#msuBody${u})`}/>
+   <g clipPath={`url(#msuBodyClip${u})`}>
+    <rect x="10" y="10" width="92" height="82" fill={`url(#msuShade${u})`}/>
+    <rect x="10" y="10" width="92" height="82" fill={`url(#msuBounce${u})`}/>
     {/* Lines on a cylinder seen from above bow downward toward the sides. */}
     <FlatText viewBox="0 0 120 104" markup={`<defs><path id="a1" d="M25 47Q56 58 87 47"/><path id="a2" d="M29 60Q56 70 83 60"/></defs><text font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="15.5" fill="#efe9dc" fill-opacity=".95" letter-spacing=".4"><textPath href="#a1" startOffset="50%" text-anchor="middle">MSU</textPath></text><text font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="5.6" fill="#d6e3dc" fill-opacity=".9" letter-spacing="1.2"><textPath href="#a2" startOffset="50%" text-anchor="middle">SPARTANS</textPath></text>`}/>
     {/* Sheen: a broad soft band and one crisp window reflection. */}
@@ -390,21 +392,21 @@ function MsuCappuccino(){
     <path d="M84.2 24L82.2 66" stroke="#fff" strokeOpacity=".55" strokeWidth="1" strokeLinecap="round"/>
    </g>
    {/* Lip, then the mouth: the inside wall and the coffee a little below the rim. */}
-   <ellipse cx="56" cy="18" rx="40" ry="11" fill="url(#msuLip)"/>
-   <g clipPath="url(#msuMouth)">
-    <ellipse cx="56" cy="18" rx="37.2" ry="10.1" fill="url(#msuWall)"/>
+   <ellipse cx="56" cy="18" rx="40" ry="11" fill={`url(#msuLip${u})`}/>
+   <g clipPath={`url(#msuMouth${u})`}>
+    <ellipse cx="56" cy="18" rx="37.2" ry="10.1" fill={`url(#msuWall${u})`}/>
     <ellipse cx="56" cy="24" rx="30" ry="7" fill="#9b886c" opacity=".4"/>
     <g className="dhCoffeeLevel" style={{transform:`translateY(${sip*3.7}px)`,opacity:sip===5?0:1}}>
     <ellipse cx="56" cy="20.2" rx="36.3" ry="9.6" fill="#3b2210"/>
-    <g clipPath="url(#msuLiquid)">
-     <ellipse cx="56" cy="20.4" rx="35.4" ry="9.1" fill="url(#msuCrema)"/>
-     <ellipse cx="56" cy="20.4" rx="35.4" ry="9.1" fill="#fff" filter="url(#msuMottle)" opacity=".7"/>
-     <ellipse cx="56" cy="20.4" rx="35.4" ry="9.1" fill="#fff" filter="url(#msuBubbles)" opacity=".55"/>
+    <g clipPath={`url(#msuLiquid${u})`}>
+     <ellipse cx="56" cy="20.4" rx="35.4" ry="9.1" fill={`url(#msuCrema${u})`}/>
+     <ellipse cx="56" cy="20.4" rx="35.4" ry="9.1" fill="#fff" filter={`url(#msuMottle${u})`} opacity=".7"/>
+     <ellipse cx="56" cy="20.4" rx="35.4" ry="9.1" fill="#fff" filter={`url(#msuBubbles${u})`} opacity=".55"/>
      {/* The heart, lying in the foam: halo, a soft outer edge, the body, a faint inner ring and the pull-through. */}
-     <ellipse cx="56" cy="20.6" rx="24" ry="6" fill="url(#msuHalo)" opacity=".7"/>
+     <ellipse cx="56" cy="20.6" rx="24" ry="6" fill={`url(#msuHalo${u})`} opacity=".7"/>
      <g transform="translate(56 20.5) scale(1.12 .3)">
       <path d={heart} fill="#ecd9b8" opacity=".55" transform="scale(1.06)"/>
-      <path d={heart} fill="url(#msuHeart)"/>
+      <path d={heart} fill={`url(#msuHeart${u})`}/>
       <path d="M0-10C.4-2 .2 6 0 12.5" fill="none" stroke="#c39a6c" strokeOpacity=".45" strokeWidth="1.1" strokeLinecap="round"/>
      </g>
      {/* A soft sheen on the far side of the surface. */}
@@ -423,18 +425,19 @@ function MsuCappuccino(){
 }
 
 function Lamp({on=true,disco=false,onToggle}:{on?:boolean;disco?:boolean;onToggle?:()=>void}){
+ const u=React.useId().replace(/:/g,'');
  return <div className={`dhLamp ${on?'isOn':''}`} role="button" tabIndex={-1} data-tip={disco?'Disco off':on?'Lamp off':'Lamp on'} onClick={onToggle}>
   <svg viewBox="0 0 200 320" aria-hidden="true">
    <defs>
-    <linearGradient id="lampShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#141312"/><stop offset=".55" stopColor="#3c3a38"/><stop offset=".78" stopColor="#5a5754"/><stop offset="1" stopColor="#1c1b1a"/></linearGradient>
-    <linearGradient id="lampBase" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#121212"/><stop offset=".62" stopColor="#3d3b39"/><stop offset=".8" stopColor="#6a6763"/><stop offset="1" stopColor="#1a1919"/></linearGradient>
-    <radialGradient id="lampInner" cx=".5" cy=".9" r=".9"><stop offset="0" stopColor="#fff3cf"/><stop offset=".5" stopColor="#e9c98a"/><stop offset="1" stopColor="#8c7450"/></radialGradient>
-    <radialGradient id="lampShadowG"><stop offset=".35" stopColor="#1c1a19" stopOpacity=".36"/><stop offset="1" stopColor="#1c1a19" stopOpacity="0"/></radialGradient>
+    <linearGradient id={`lampShade${u}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#141312"/><stop offset=".55" stopColor="#3c3a38"/><stop offset=".78" stopColor="#5a5754"/><stop offset="1" stopColor="#1c1b1a"/></linearGradient>
+    <linearGradient id={`lampBase${u}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#121212"/><stop offset=".62" stopColor="#3d3b39"/><stop offset=".8" stopColor="#6a6763"/><stop offset="1" stopColor="#1a1919"/></linearGradient>
+    <radialGradient id={`lampInner${u}`} cx=".5" cy=".9" r=".9"><stop offset="0" stopColor="#fff3cf"/><stop offset=".5" stopColor="#e9c98a"/><stop offset="1" stopColor="#8c7450"/></radialGradient>
+    <radialGradient id={`lampShadowG${u}`}><stop offset=".35" stopColor="#1c1a19" stopOpacity=".36"/><stop offset="1" stopColor="#1c1a19" stopOpacity="0"/></radialGradient>
    </defs>
    <g transform="translate(200 0) scale(-1 1)">
    <path d="M168 301Q186 307 208 298T245 301" fill="none" stroke="#292522" strokeWidth="2.3" strokeLinecap="round"/>
-   <ellipse className="dhLampShadow" cx="124" cy="308" rx="58" ry="13" fill="url(#lampShadowG)"/>
-   <ellipse cx="150" cy="298" rx="39" ry="10" fill="#141414"/><ellipse cx="150" cy="294" rx="38" ry="8" fill="url(#lampBase)"/><ellipse cx="150" cy="292" rx="30" ry="5" fill="#3a3836"/><path d="M160 288.5a30 5 0 0 0 18 -1.6" stroke="#9b978f" strokeOpacity=".7" fill="none"/>
+   <ellipse className="dhLampShadow" cx="124" cy="308" rx="58" ry="13" fill={`url(#lampShadowG${u})`}/>
+   <ellipse cx="150" cy="298" rx="39" ry="10" fill="#141414"/><ellipse cx="150" cy="294" rx="38" ry="8" fill={`url(#lampBase${u})`}/><ellipse cx="150" cy="292" rx="30" ry="5" fill="#3a3836"/><path d="M160 288.5a30 5 0 0 0 18 -1.6" stroke="#9b978f" strokeOpacity=".7" fill="none"/>
    <path d="M150 292L126 176L64 104" fill="none" stroke="#3a3836" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round"/>
    <path d="M160 290L137 176L73 103" fill="none" stroke="#242423" strokeWidth="4"/><path d="M152 282L131 182L69 111" fill="none" stroke="#797772" strokeWidth="1"/>
    <path d="M142 280L122 186M118 170L74 118" fill="none" stroke="#8d8a86" strokeWidth="1.6" strokeDasharray="1.2 1.6"/>
@@ -442,7 +445,7 @@ function Lamp({on=true,disco=false,onToggle}:{on?:boolean;disco?:boolean;onToggl
    <path d="M126 181L143 270M122 170L83 124" stroke="#b1aba1" strokeWidth="2" strokeDasharray=".8 2.8" fill="none"/>
    <circle cx="126" cy="176" r="7" fill="#2f2e2c" stroke="#5a5754"/><circle cx="126" cy="176" r="2.4" fill="#8d8a86"/><path d="M124.5 176h3" stroke="#222" strokeWidth=".7"/>
    <circle cx="150" cy="290" r="5" fill="#2f2e2c"/><circle cx="66" cy="106" r="5" fill="#2f2e2c"/>
-   <g transform="rotate(51 58 98)"><path d="M40 78h36l2 8H38Z" fill="#2f2e2c"/><path d="M36 86h44l22 40H14Z" fill="url(#lampShade)"/><path d="M78 87l21 37" stroke="#8d8a86" strokeOpacity=".55" strokeWidth="1.2"/><ellipse cx="58" cy="126" rx="44" ry="7" fill="#1b1a19"/><ellipse cx="58" cy="126" rx="41" ry="5.8" className="dhShadeInner" fill="url(#lampInner)"/><ellipse cx="58" cy="126.5" rx="14" ry="3.2" className="dhBulb"/></g>
+   <g transform="rotate(51 58 98)"><path d="M40 78h36l2 8H38Z" fill="#2f2e2c"/><path d="M36 86h44l22 40H14Z" fill={`url(#lampShade${u})`}/><path d="M78 87l21 37" stroke="#8d8a86" strokeOpacity=".55" strokeWidth="1.2"/><ellipse cx="58" cy="126" rx="44" ry="7" fill="#1b1a19"/><ellipse cx="58" cy="126" rx="41" ry="5.8" className="dhShadeInner" fill={`url(#lampInner${u})`}/><ellipse cx="58" cy="126.5" rx="14" ry="3.2" className="dhBulb"/></g>
    </g>
   </svg>
  </div>
@@ -741,10 +744,14 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
   // everything when the hero is offscreen, the room when the opaque OS covers it. Paused one
   // by one: a class with an `… *` rule restyled the whole page each time it flipped (~120ms).
   // Cancelled, not paused: a paused loop keeps its GPU layer, and everything drawn over it stays a
-  // layer too (~150 in the room), each re-rastered on every zoom frame. play() restarts the loop.
-  const holder=(root:Element)=>{let on=false,held:Animation[]=[];return(v:boolean)=>{if(v===on)return;on=v;
-   if(v)held=root.getAnimations({subtree:true}).filter(a=>a.playState==='running'&&a.effect?.getTiming().iterations===Infinity);
-   held.forEach(a=>{if(v)a.cancel();else if(a.playState==='idle')a.play()});if(!v)held=[]}};
+  // layer too (~150 in the room). commitStyles holds the current frame and the saved time resumes it, so nothing snaps.
+  type Held={a:Animation;t:CSSNumberish|null;el:HTMLElement|null;props:[string,string][]};
+  const holder=(root:Element)=>{let on=false,held:Held[]=[];return(v:boolean)=>{if(v===on)return;on=v;
+   if(v){held=root.getAnimations({subtree:true}).filter(a=>a.playState==='running'&&a.effect?.getTiming().iterations===Infinity).map(a=>{
+     const fx=a.effect as KeyframeEffect,el=fx.target as HTMLElement|null;
+     const props=[...new Set(fx.getKeyframes().flatMap(k=>Object.keys(k)))].filter(p=>!['offset','easing','composite','computedOffset'].includes(p)).map(p=>p.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())).map(p=>[p,el?.style.getPropertyValue(p)??''] as [string,string]);
+     const h={a,t:a.currentTime,el,props};try{a.commitStyles()}catch{/* not rendered: nothing to freeze */}a.cancel();return h});return}
+   held.forEach(({a,t,el,props})=>{props.forEach(([p,val])=>val?el?.style.setProperty(p,val):el?.style.removeProperty(p));if(a.playState==='idle'){a.play();a.currentTime=t}});held=[]}};
   const holdAll=holder(track),holdRoom=holder(stage);
 
   const touchControls=([['lamp',280,416,200,320],['window',1130,58,380,410],['camera',1268,622,128,96]] as const).map(([name,x,y,w,h])=>({name,x,y,w,h,el:sceneRef.current?.querySelector<HTMLElement>(`.dhTouch${name[0].toUpperCase()+name.slice(1)}`)}));
