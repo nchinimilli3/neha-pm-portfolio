@@ -118,10 +118,11 @@
 @keyframes dhGlint{50%{opacity:.25}}
 /* The view is sliced to cover the glass, so 20 view units = 20 × max(width/300, height/330). */
 .dhGlass{container-type:size}
-.dhWaveLayer{animation:dhWave 8s linear infinite}
+/* Sized to the sliced 300×330 box so % = view units: cq units inside keyframes block compositor animation. */
+.dhWaveLayer{--w:max(100cqw,100cqh * 300 / 330);--h:max(100cqh,100cqw * 330 / 300);inset:auto;width:var(--w);height:var(--h);left:calc((100cqw - var(--w)) / 2);top:calc((100cqh - var(--h)) / 2);animation:dhWave 8s linear infinite}
 .dhWaveLayer svg{overflow:visible}
 .dhWave{fill:none;stroke:#fff;stroke-width:.8}
-@keyframes dhWave{to{transform:translateX(calc(max(100cqw / 15, 100cqh / 16.5) * -1))}}
+@keyframes dhWave{to{transform:translateX(calc(-100% / 15))}}
 .dhCable{fill:none;stroke:var(--bridge);stroke-width:2.4}
 .dhCableRim{fill:none;stroke:var(--rim);stroke-width:.5;opacity:.5}
 .dhTruss{fill:color-mix(in srgb,var(--bridge) 45%,#1a0a08)}
