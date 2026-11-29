@@ -717,7 +717,9 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
   // The camera follows the scroll position exactly; Lenis (smoothScroll.ts) does the smoothing.
   let shown=-1,lastT=0,snap=true;
   // The room and its 3D planes (desk top, wood, photo frame) stay rastered at a fixed zoom (rasterPin.ts).
-  const raster=rasterPin([stage,...stage.querySelectorAll<HTMLElement>('.dhWood,.dhTop,.dhFrame')],{canRest:()=>!track.classList.contains('osCovers')});
+  const raster=rasterPin([stage,...stage.querySelectorAll<HTMLElement>('.dhWood,.dhTop,.dhFrame')],{floor:()=>START_SCALE,
+   // Rest means the scroll has settled, not just a late frame: a stall read as rest re-rastered mid-scroll.
+   canRest:()=>!lenis?.isScrolling&&!track.classList.contains('osCovers')});
   let SH=262,SY=334,CX0=740,START_SCALE=1,TRACK_TOP=0,TRACK_H=1;
   const measure=()=>{
    const vw=window.innerWidth,vh=window.innerHeight;
