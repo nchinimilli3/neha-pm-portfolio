@@ -56,7 +56,7 @@ import './experience-theme.css';
 import './simple-view.css';
 // Last, so its light-scene overrides sit at the end of the cascade.
 import { startPerfMode, pageY } from './perfMode';
-import { currentLenis, glideTo } from './smoothScroll';
+import { currentLenis } from './smoothScroll';
 
 export const assetUrl=src=>{
   if(/^https?:\/\//.test(src))return src;
@@ -510,14 +510,9 @@ function Home({openCase,onChangeView}){
 function ScrollToTopButton(){
  const [visible,setVisible]=useState(false);
  const fillRef=useRef<SVGCircleElement>(null);
- // Back to the top without racing up through every section (they flashed half-drawn): jump to
- // the foot of the desk hero, then glide the rest, so the camera pulls back out of Neha OS.
- const toTop=()=>{
-  if(document.documentElement.dataset.view==='simple'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){window.scrollTo({top:0,behavior:'instant' as ScrollBehavior});return}
-  const hero=document.querySelector<HTMLElement>('.dhTrack:not(.isStatic)'),foot=hero?hero.offsetTop+hero.offsetHeight-window.innerHeight:0;
-  if(pageY()>foot){const l=currentLenis();if(l)l.scrollTo(foot,{immediate:true,force:true});else window.scrollTo(0,foot)}
-  glideTo(0,{duration:1.6});
- };
+ // A cut, not a glide: the footer is the same desk, and replaying the whole desk zoom-out in a
+ // second and a half dropped to ~17fps with 300ms stalls on integrated GPUs.
+ const toTop=()=>{const l=currentLenis();if(l)l.scrollTo(0,{immediate:true,force:true});else window.scrollTo({top:0,behavior:'instant' as ScrollBehavior})};
  // The ring is drawn straight onto the circle once a frame, not re-rendered on every scroll
  // event, and the page height is measured when it changes, not read (a forced layout) per scroll.
  useEffect(()=>{let raf=0,max=1;
