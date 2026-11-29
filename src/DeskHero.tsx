@@ -338,7 +338,7 @@ function MsuCappuccino(){
   return ()=>window.clearTimeout(refill);
  },[sip]);
  const heart='M0 14C-10 8-18 1-18-6C-18-12-13.5-16-9-16C-4.5-16-1.5-13 0-10C1.5-13 4.5-16 9-16C13.5-16 18-12 18-6C18 1 10 8 0 14Z';
- return <button type="button" tabIndex={-1} className={`dhCappa dh3d ${drinking?'isSip':''} ${hi?'isHi':''}`} data-tip={sip===5?'Refilling…':'Take a sip · or hold'} aria-label={sip===5?'Empty cup, refilling':`Take a sip of coffee, ${100-sip*20}% remaining`} aria-disabled={drinking||sip===5} onPointerDown={()=>{hold.current.held=false;window.clearTimeout(hold.current.timer);hold.current.timer=window.setTimeout(()=>{hold.current.held=true;if(sip<5)setHi(v=>v+1)},550)}} onPointerUp={()=>window.clearTimeout(hold.current.timer)} onPointerLeave={()=>window.clearTimeout(hold.current.timer)} onClick={()=>{if(hold.current.held){hold.current.held=false;return}if(!drinking&&sip<5)setDrinking(true)}} style={{'--coffee-steam':sip===5?0:1-sip*.14} as React.CSSProperties}><span className="dhSteam" aria-hidden="true">{["M19 78C8 64 30 57 20 43S12 22 24 5","M32 79C46 65 22 55 34 39S44 20 32 0","M42 78C32 67 49 56 42 46S36 28 47 15"].map(d=><i key={d}><svg viewBox="0 0 60 80"><path d={d}/></svg></i>)}</span>
+ return <button type="button" tabIndex={-1} className={`dhCappa dh3d ${drinking?'isSip':''} ${hi?'isHi':''}`} data-tip={sip===5?'Refilling…':'Take a sip · or hold'} aria-label={sip===5?'Empty cup, refilling':`Take a sip of coffee, ${100-sip*20}% remaining`} aria-disabled={drinking||sip===5} onPointerDown={()=>{hold.current.held=false;window.clearTimeout(hold.current.timer);hold.current.timer=window.setTimeout(()=>{hold.current.held=true;if(sip<5)setHi(v=>v+1)},550)}} onPointerUp={()=>window.clearTimeout(hold.current.timer)} onPointerLeave={()=>window.clearTimeout(hold.current.timer)} onClick={()=>{if(hold.current.held){hold.current.held=false;return}if(!drinking&&sip<5)setDrinking(true)}}>
   {hi>0&&<svg className="dhSteamHi" key={hi} viewBox="0 0 60 70" aria-hidden="true"><path d="M14 52C15 38 17 22 19 10M18 38C22 30 30 30 30 38V52"/><path d="M41 52V36"/><path d="M40.6 26.4l.9.9"/></svg>}
   <svg viewBox="0 0 120 104" aria-hidden="true">
    <defs>
@@ -753,6 +753,10 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
      const h={a,t:a.currentTime,el,props};try{a.commitStyles()}catch{/* not rendered: nothing to freeze */}a.cancel();return h});return}
    held.forEach(({a,t,el,props})=>{props.forEach(([p,val])=>val?el?.style.setProperty(p,val):el?.style.removeProperty(p));if(a.playState==='idle'){a.play();a.currentTime=t}});held=[]}};
   const holdAll=holder(track),holdRoom=holder(stage);
+  // Idle: nothing moving means nothing redrawn. Any loop kept the whole 2× scene recompositing ~50×/s.
+  const holdIdle=holder(track),IDLE_MS=8000,idleEvents=['pointermove','pointerdown','keydown','wheel','scroll','touchstart'] as const;
+  let idleTimer=0;const wake=()=>{holdIdle(false);window.clearTimeout(idleTimer);idleTimer=window.setTimeout(()=>holdIdle(true),IDLE_MS)};
+  idleEvents.forEach(e=>window.addEventListener(e,wake,{passive:true}));wake();
 
   const touchControls=([['lamp',280,416,200,320],['window',1130,58,380,410],['camera',1268,622,128,96]] as const).map(([name,x,y,w,h])=>({name,x,y,w,h,el:sceneRef.current?.querySelector<HTMLElement>(`.dhTouch${name[0].toUpperCase()+name.slice(1)}`)}));
   let staticFrame='';
@@ -860,7 +864,7 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
   // Draw the first frame now, not on the next animation frame, so a view
   // transition back to the desktop snapshots the windows in place.
   update();
-  return()=>{offLenis?.();cancelAnimationFrame(raf);raster.dispose();window.clearTimeout(toastTimer);window.removeEventListener('resize',onResize);window.removeEventListener('scroll',request);document.fonts.removeEventListener('loadingdone',onResize);window.removeEventListener(HOME_SHOWN,onShown);toastEl?.removeEventListener('mouseleave',request);holdRoom(false);holdAll(false);stage.style.visibility='';track.classList.remove('osCovers');setOsLive(false)};
+  return()=>{idleEvents.forEach(e=>window.removeEventListener(e,wake));window.clearTimeout(idleTimer);holdIdle(false);offLenis?.();cancelAnimationFrame(raf);raster.dispose();window.clearTimeout(toastTimer);window.removeEventListener('resize',onResize);window.removeEventListener('scroll',request);document.fonts.removeEventListener('loadingdone',onResize);window.removeEventListener(HOME_SHOWN,onShown);toastEl?.removeEventListener('mouseleave',request);holdRoom(false);holdAll(false);stage.style.visibility='';track.classList.remove('osCovers');setOsLive(false)};
  },[isStatic]);
 
  // Windows drag from anywhere; a press that barely moves is still a click that opens the case.
