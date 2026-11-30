@@ -108,7 +108,7 @@ export function Figure({ kind, color, size }: { kind: string; color: string; siz
     return () => cancelAnimationFrame(raf);
   }, []);
   const s = FIGURES[kind](p);
-  return <svg className="rwFig" viewBox="0 0 1 1" width={size} height={size} aria-hidden="true">
+  return <svg className="rwFig" viewBox={kind==='squat'?'-.06 -.25 1.12 1.25':'0 0 1 1'} width={size} height={size} aria-hidden="true">
     {s.behind.map((d, i) => <path key={'b' + i} d={d} fill={color}/>)}
     {s.cut.map((d, i) => <path key={'c' + i} d={d} fill="none" stroke="#000" strokeWidth={s.gap * 2} strokeLinejoin="round"/>)}
     {s.top.map((d, i) => <path key={'t' + i} d={d} fill={color}/>)}

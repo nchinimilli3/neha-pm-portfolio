@@ -8,7 +8,7 @@
 .case-bookclub .caseLead .caseHeroMedia{border:0;background:transparent;box-shadow:none;overflow:visible}
 .case-bookclub .caseIntro{font-size:clamp(18px,1.65vw,23px);line-height:1.55;color:#56655b}
 .case-bookclub .bookclubLiveLink{background:#284b41;box-shadow:none;border-radius:4px}
-.bcHero{position:relative;width:100%;max-width:620px;margin:auto;aspect-ratio:1.15;isolation:isolate}
+.case-bookclub .bcHero{position:relative;width:100%;height:auto;padding:0;background:none;max-width:620px;margin:auto;aspect-ratio:1.15;isolation:isolate}
 .bcHero figure{position:absolute;z-index:1;margin:0;transition:transform .5s ease}
 .bcDevice{display:block;width:100%;height:auto;background:transparent;overflow:visible;filter:drop-shadow(0 16px 15px #1b2e2420)}
 .bcHeroLeft{width:29%;left:2%;top:16%;transform:rotate(-7deg)}

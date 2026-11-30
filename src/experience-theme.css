@@ -89,7 +89,7 @@
 .experienceItem.open .expChatBot>img{animation:expChatFade .2s 1s both}
 @keyframes expChatIn{from{opacity:0;transform:translateY(6px)}}
 @keyframes expChatFade{from{opacity:0}}
-@keyframes expChatDots{0%,99%{opacity:1;width:auto}100%{opacity:0;width:0;visibility:hidden;position:absolute}}
+@keyframes expChatDots{0%,99%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes expChatBlink{50%{opacity:.35}}
 /* Text leads; the full illustration follows, then its own short sequence settles. */
 .v28Experience .open .expStory{animation:expReveal .3s ease-out both}
@@ -132,6 +132,7 @@
 .expCarTag small{display:none}
 /* Narrow enough to sit beside the floated number instead of dropping below it. */
 .v28Experience .expBranded .expMetricRow{max-width:calc(100% - clamp(240px,21vw,280px) - clamp(28px,3vw,48px))!important;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))!important}
+@media(min-width:801px){.v28Experience .experience-spectrum .expMetricRow{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .v28Experience .expBranded .expMetricRow span{font-size:12px!important;line-height:1.35!important;color:#5b635d!important;border-left:1px solid color-mix(in srgb,var(--exp-accent) 22%,transparent);padding-left:14px}
 .v28Experience .expBranded .expMetricRow span:first-child{border-left:0;padding-left:0}
 .v28Experience .expBranded .expMetricRow b{display:block;margin-bottom:3px;font-family:var(--font-serif,Georgia,serif);font-size:24px;font-weight:400;line-height:1.1;color:var(--exp-ink)}
@@ -212,3 +213,5 @@
  .v28Experience .expBranded .expMetricRow span:nth-child(n){border-left:1px solid color-mix(in srgb,var(--exp-accent) 22%,transparent);padding-left:12px}
  .v28Experience .expBranded .expMetricRow span:nth-child(odd){border-left:0;padding-left:0}
 }
+
+.expChatBot{position:relative}.expChatDots{position:absolute;left:31px;top:50%;transform:translateY(-50%)}

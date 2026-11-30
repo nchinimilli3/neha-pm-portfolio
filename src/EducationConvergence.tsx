@@ -29,7 +29,6 @@ export default function EducationConvergence(){
       </span>
      </span>
      </span>
-     <span className="eduDiplomaLabel"><span>{degree.award==='Bachelor of Science'?'01 / Engineering':'02 / Business'}</span><span>{open===degree.id?'Close':'How I use this'} <span aria-hidden="true">{open===degree.id?'−':'+'}</span></span></span>
     </button>
     <p className="eduDiplomaLens" id={`${id}-${degree.id}`} hidden={open!==degree.id}>{degree.lens}</p>
    </article>)}

@@ -391,7 +391,7 @@ export default function AfterHours({projects,onOpen}:{projects:Project[];onOpen:
  const pick=(d:Device,i:number)=>{setListOpen(false);if(d.caseId)onOpen(d.caseId);else goTo(i+1)};
 
  const cur=active>0?devices[active-1]:null;
- const heading=<div className="ahIntro"><h2>Fun things I’ve built</h2><p>Side projects where I explore a product question, build the interaction, and learn from using it.</p></div>;
+ const heading=<div className="ahIntro"><h2>Fun things I’ve built</h2><p>Click an object to learn more.</p></div>;
 
  return <section id="fun" className={`ahSection ${isStatic?'isStatic':''}`} aria-label="Fun things I’ve built">
   {isStatic&&heading}

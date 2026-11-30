@@ -601,6 +601,9 @@ html.deskOsLive .siteHeader{opacity:0;transform:translateY(-100%);pointer-events
 .dhGoodnight{position:relative;height:auto;margin-top:72px;overflow:hidden;isolation:isolate}
 .dhGoodnight .dhScene{position:relative;height:clamp(420px,62vh,620px);overflow:hidden;background:var(--wallB)}
 .dhGoodnight .dhScene::after{display:none}
+/* The contact scene is a still illustration; its links remain interactive. */
+.dhGoodnight .dhScene{pointer-events:none}
+.dhGoodnight .dhScene *{animation:none!important;transition:none!important}
 .dhGoodnight .dhScreen{background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.06),transparent 55%),#07080c;cursor:default;transition:background .6s}
 .dhGoodnight .dhShade{transition:opacity .25s steps(2,end)}
 .dhGoodnight .dhCappa .dhSteam{display:none}
@@ -725,3 +728,55 @@ button.dhCappa:focus-visible,button.dhPaints:focus-visible{outline:2px solid #e2
 
 .dhPaints.isPainting .dhRestingBrush{opacity:0}
 .dhPaintingBrush{will-change:transform;pointer-events:none}
+
+/* Give the featured case studies the first row and more space. */
+.dhStack{left:195px;width:160px}
+.dhStack svg{width:160px}
+.dhWin.dhFeatured{width:min(29vw,45vh)}
+.dhWin.dhAdditional{width:min(20vw,30vh)}
+.isStatic .dhWin.dhFeatured,.isStatic .dhWin.dhAdditional{width:auto}
+.isStatic .dhWin.dhFeatured{order:-1}
+@media(min-width:901px){.dhProgress{bottom:8vh}}
+
+.dhNotebook{top:245px}
+.dhPen{top:316px}
+
+
+.dhDesktopIcon{display:none}
+/* A desktop preview, project folder, and minimized Safari window. */
+@media(min-width:901px) and (min-aspect-ratio:23/20) and (prefers-reduced-motion:no-preference){
+ .dhWin.dhAdditional{width:160px;background:transparent;overflow:visible;border-radius:0;box-shadow:none;text-align:center}
+ .dhWin[data-case="finsimple"]{width:min(22vw,270px);background:#fffdf8;overflow:hidden;border-radius:9px;box-shadow:0 15px 35px #0005;text-align:left}
+ .dhWin[data-case="finsimple"] .dhWinBar{display:flex}.dhWin[data-case="finsimple"] .dhWinBody img{display:block;aspect-ratio:16/9;object-fit:cover}.dhWin[data-case="finsimple"] .dhDesktopIcon{display:none}
+ .dhWin[data-case="finsimple"] .dhWinCap{padding:8px 11px;background:#fffdf8}.dhWin[data-case="finsimple"] .dhWinCap h3{color:#221d19;text-shadow:none;font:400 20px/1 'Instrument Serif',Georgia,serif}.dhWin[data-case="finsimple"] .dhWinCap small{display:block;font-size:10px}
+ .dhMarketFolder{border:0;background:none;color:white;font:500 13px/1.25 Inter,sans-serif;text-shadow:0 1px 4px #000b;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;margin:auto}.dhMarketFolder small{font-size:11px;opacity:.9}.dhMarketFolderIcon{display:grid;place-items:center;position:relative;width:78px;height:52px;margin:7px auto 4px;border-radius:5px;background:linear-gradient(#9ddcf6,#4baae0);box-shadow:0 5px 12px #0005;font-size:27px;text-shadow:none}.dhMarketFolderIcon:before{content:'';position:absolute;left:0;top:-7px;width:34px;height:11px;border-radius:4px 4px 0 0;background:#91d4f1}.dhMarketFolder:hover .dhMarketFolderIcon{transform:translateY(-4px)}
+
+ .dhDockDivider{width:1px;background:#ffffff9c;margin:4px 2px}.dhDock a.dhDockPreview{width:60px;height:54px;border-radius:5px;background:#f4f1eb;overflow:visible}.dhDockPreview img{width:100%;height:100%;object-fit:cover;border:3px solid #f4f1eb;border-radius:5px}.dhDockPreview b{position:absolute;right:-4px;bottom:-4px;display:grid;place-items:center;width:19px;height:19px;background:#2998dc;border:2px solid white;border-radius:50%;color:white;font-size:13px}.dhDockPreview span{bottom:68px}
+}
+
+@media(min-width:901px) and (min-aspect-ratio:23/20) and (prefers-reduced-motion:no-preference){
+ .dhDockPreview .dhSafariBadge{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;display:block;background:none;border:0}.dhSafariBadge svg{display:block;width:22px;height:22px;stroke:none}
+
+}
+
+@media(min-width:901px) and (min-aspect-ratio:23/20) and (prefers-reduced-motion:no-preference){
+ .dhEsteeFolder{position:relative}.dhEsteeFolder .dhMarketFolderIcon{color:#fff;font-size:30px}.dhEsteeFan{position:absolute;left:50%;bottom:30px;width:230px;height:240px;pointer-events:none}.dhEsteeFan a{position:absolute;bottom:0;right:0;width:220px;display:flex;justify-content:flex-end;align-items:center;gap:8px;text-decoration:none;opacity:0;transform:translate(0,0) scale(.3);transform-origin:right center;transition:transform .38s cubic-bezier(.2,.75,.2,1),opacity .2s}.dhEsteeFan.isOpen a{opacity:1;pointer-events:auto}.dhEsteeFan.isOpen a:nth-child(1){transform:translate(-3px,-65px) scale(1)}.dhEsteeFan.isOpen a:nth-child(2){transform:translate(-27px,-135px) scale(1);transition-delay:.025s}.dhEsteeFan.isOpen a:nth-child(3){transform:translate(-65px,-200px) scale(1);transition-delay:.05s}.dhEsteeFan a b{display:grid;place-items:center;width:52px;height:60px;border-radius:4px;background:#faf9f5;box-shadow:0 5px 14px #0006;color:#a16457;font:700 11px Inter,sans-serif}.dhEsteeFan a span{padding:5px 9px;background:#272322d9;color:white;border-radius:5px;font:12px Inter,sans-serif;white-space:nowrap}.dhEsteeFan a:hover{filter:brightness(1.13)}
+}
+
+.dhEsteeFan{left:auto;right:50%}
+
+.dhEsteeFan .dhEsteeFile-PNG{overflow:hidden;padding:3px;box-sizing:border-box}.dhEsteeFile-PNG img{width:100%;height:100%;object-fit:contain}.dhEsteeFan .dhEsteeFile-CODE{background:#f5f6fa;color:#5274a9}.dhEsteeFile-CODE i{font:700 16px/1 monospace;font-style:normal}.dhEsteeFile-CODE small{font:700 9px/1 Inter,sans-serif;color:#5274a9}
+
+@media(min-width:901px) and (min-aspect-ratio:23/20) and (prefers-reduced-motion:no-preference){
+ .dhEsteeFan{width:300px;height:240px;right:50%;z-index:120}
+ .dhEsteeFan a{width:300px;min-width:0}.dhEsteeFan a b{flex:0 0 52px;box-sizing:border-box}.dhEsteeFan a span{overflow:hidden;text-overflow:ellipsis;max-width:225px}.dhEsteeFan.isOpen a:nth-child(1){transform:translate(0,-65px) scale(1)}.dhEsteeFan.isOpen a:nth-child(2){transform:translate(-18px,-135px) scale(1)}.dhEsteeFan.isOpen a:nth-child(3){transform:translate(-45px,-205px) scale(1)}
+}
+
+@media(min-width:901px) and (min-aspect-ratio:23/20) and (prefers-reduced-motion:no-preference){
+ .dhWin[data-case="kohler"]{width:min(23vw,36vh)}
+ .dhEsteeFan.isOpen a:nth-child(1){transform:translate(0,-55px) scale(1)}
+ .dhEsteeFan.isOpen a:nth-child(2){transform:translate(-18px,-115px) scale(1)}
+ .dhEsteeFan.isOpen a:nth-child(3){transform:translate(-45px,-175px) scale(1)}
+}
+
+.dhWinCap>div{width:100%;min-width:0}

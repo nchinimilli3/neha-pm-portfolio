@@ -311,3 +311,9 @@ html:not([data-view="simple"]):has(.homeKeep:not([data-parked]) .homePage){--pag
 #root:has(> .case-chat){--ring-1:#1769aa;--ring-2:#2f9e56}
 .scrollRingStop1{stop-color:var(--ring-1)}.scrollRingStop2{stop-color:var(--ring-2)}
 .scrollRingFill{stroke:url(#scrollRingInk)}
+
+/* Keep the film viewer and its controls inside the frame at every photo ratio. */
+.aboutPhoto .aboutFilmFrame.isGallery.instantFilmFrame{height:auto!important;min-height:0!important;aspect-ratio:auto!important;line-height:normal!important;background:#f9f7ef!important;border:1px solid #fff9!important;padding:12px!important;overflow:visible!important;box-sizing:border-box!important}
+.aboutPhoto .aboutFilmFrame.isGallery.instantFilmFrame.isPrinting{background:transparent!important;border:0!important;padding:0!important}
+.aboutPhoto .instantFilmFrame .filmGalleryPhoto{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important;border-radius:0!important;box-shadow:none!important}
+.aboutPhoto .filmGalleryControls{position:relative;z-index:2;margin-top:12px}.aboutPhoto .filmGalleryControls button{color:#3c4c42;background:#f3f3ec;flex:none}.aboutPhoto .instantCameraArt{width:100%;height:auto;max-height:55vh}

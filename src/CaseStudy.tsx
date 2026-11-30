@@ -284,7 +284,7 @@ function ProjectVisual({type}){
 function EsteeOutcome(){
  const ref=useRef<HTMLDivElement>(null);
  const [on,setOn]=useState(false);
- useEffect(()=>{const el=ref.current;if(!el)return;const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setOn(true);io.disconnect()}},{threshold:.6});io.observe(el);return ()=>io.disconnect()},[]);
+ useEffect(()=>{const el=ref.current;if(!el)return;const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setOn(true);io.disconnect()}},{threshold:.35});io.observe(el.closest('.elFinal')||el);return ()=>io.disconnect()},[]);
  const colors=['#d4af6a','#f3dfb1','#b08a4f','#e8c3b0','#fff4dc'];
  return <div ref={ref} className={`elOutcomeText${on?' isCelebrating':''}`}>
   {on&&<div className="elConfetti" aria-hidden="true">{Array.from({length:36},(_,i)=>{const a=(i/36)*Math.PI*2+(i%3)*.3;const d=90+(i*37%110);return <i key={i} style={{'--x':`${Math.cos(a)*d*1.6}px`,'--y':`${Math.sin(a)*d-60}px`,'--r':`${(i*53)%360}deg`,'--c':colors[i%colors.length],'--d':`${(i%6)*40}ms`} as React.CSSProperties}/>})}</div>}

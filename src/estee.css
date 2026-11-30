@@ -39,7 +39,7 @@
 /* Code-built cosmetic still life; recognition remains high-contrast HTML. */
 .elEditorial .elFinal{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px}
 .elCompactScene{min-width:0;width:100%;align-self:center}
-.elCompactArtwork{display:block;width:100%;height:auto;overflow:visible}
+.elCompactArtwork{display:block;width:100%;height:auto;max-height:45vh;overflow:visible}
 .elOutcomeText{min-width:0;color:#07132f}
 .elEditorial .elFinalRecognition{display:flex;align-items:center;gap:16px;margin:20px 0 32px;color:#07132f}
 .elFinalRecognition strong{font:400 clamp(40px,4vw,56px)/1 var(--case-font);white-space:nowrap}
@@ -118,3 +118,8 @@
 .elConfetti i:nth-child(3n){width:8px;height:8px;border-radius:50%}
 @keyframes elBurst{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.4)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 120px)) rotate(calc(var(--r) + 540deg)) scale(1)}}
 @media(prefers-reduced-motion:reduce){.elConfetti{display:none}.isCelebrating .elFinalRecognition strong,.elFinal:has(.isCelebrating)>.csTitle{animation:none}}
+
+@media(min-width:1001px) and (min-height:650px){
+ .casePage .elEditorial .elFinal{min-height:calc(100vh - 132px);padding-top:32px!important;padding-bottom:32px!important;align-content:center;box-sizing:border-box}
+ .casePage .elEditorial .elFinal>.csTitle{margin-bottom:24px!important}
+}

@@ -34,7 +34,7 @@ const WINDOWS:Record<string,{img:string;note:string;pos?:string}>={
 };
 // Where each window lands on the desktop, in viewport percent.
 // Second row stays above the dock: the middle window sits directly over it.
-const SLOTS=[[2.5,7],[30.5,9.5],[58.5,6],[4.5,47],[32.5,48.5],[60.5,46]];
+const SLOTS=[[1,14],[33,44],[67,9],[38,8],[44,61],[74,70]];
 
 const BOOKS=[
  {t:'A Thousand Splendid Suns',c:'#6d2631',f:'#d6b066',h:118,w:26},
@@ -426,7 +426,7 @@ function MsuCappuccino(){
 
 function Lamp({on=true,disco=false,onToggle}:{on?:boolean;disco?:boolean;onToggle?:()=>void}){
  const u=React.useId().replace(/:/g,'');
- return <div className={`dhLamp ${on?'isOn':''}`} role="button" tabIndex={-1} data-tip={disco?'Disco off':on?'Lamp off':'Lamp on'} onClick={onToggle}>
+ return <div className={`dhLamp ${on?'isOn':''}`} role={onToggle?'button':undefined} tabIndex={onToggle?-1:undefined} data-tip={onToggle?(disco?'Disco off':on?'Lamp off':'Lamp on'):undefined} onClick={onToggle}>
   <svg viewBox="0 0 200 320" aria-hidden="true">
    <defs>
     <linearGradient id={`lampShade${u}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#141312"/><stop offset=".55" stopColor="#3c3a38"/><stop offset=".78" stopColor="#5a5754"/><stop offset="1" stopColor="#1c1b1a"/></linearGradient>
@@ -665,6 +665,14 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
  const winRefs=useRef<(HTMLElement|null)[]>([]),iconRefs=useRef<(HTMLElement|null)[]>([]);
  const drag=useRef<{x:number,y:number}[]>(projects.map(()=>({x:0,y:0})));
  const zTop=useRef(10);
+ const [marketOpen,setMarketOpen]=useState(false);
+ useEffect(()=>{
+  if(!marketOpen)return;
+  const close=(e:PointerEvent)=>{if(!(e.target as Element).closest('.dhEsteeFolder'))setMarketOpen(false)};
+  const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')setMarketOpen(false)};
+  document.addEventListener('pointerdown',close);document.addEventListener('keydown',escape);
+  return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',escape)};
+ },[marketOpen]);
 
  // Decided before the first paint, so a phone never flashes the pinned desktop layout.
  const [isStatic,setStatic]=useState(()=>window.matchMedia('(max-width: 900px), (max-aspect-ratio: 23/20), (prefers-reduced-motion: reduce)').matches);
@@ -690,8 +698,6 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
   setTyped(t=>k==='Backspace'?t.slice(0,-1):(t+k).slice(-34));
  },[]);
  // The succulent: watered, it perks up, greens and flowers.
- const [watering,setWatering]=useState(0),[watered,setWatered]=useState(false);
- useEffect(()=>{if(!watering)return;const g=window.setTimeout(()=>setWatered(true),1500),d=window.setTimeout(()=>setWatering(0),2400);return()=>{window.clearTimeout(g);window.clearTimeout(d)}},[watering]);
  // Only opening-room images gate the reveal. Later/lazy images and unrelated
  // fonts must not hold the desk behind its loading cover on a slow connection.
  const [ready,setReady]=useState(false);
@@ -716,7 +722,7 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
   const stage=stageRef.current,track=trackRef.current;if(!stage||!track)return;
   const lenis=isStatic?null:getLenis();
   initAnchors();
-  let raf=0,lastKey='',warmed=false,toastAt=0,toastGone=false,toastTimer=0;
+  let raf=0,lastKey='',toastAt=0,toastGone=false,toastTimer=0;
   // The camera follows the scroll position exactly; Lenis (smoothScroll.ts) does the smoothing.
   let shown=-1,lastT=0,snap=true;
   // The room and its 3D planes (desk top, wood, photo frame) stay rastered at a fixed zoom (rasterPin.ts).
@@ -800,8 +806,6 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
    shown=target;
    snap=false;
    const p=shown;pNow.current=p;
-   // Start fetching the case images once the visitor starts walking in.
-   if(!warmed&&p>.05){warmed=true;winRefs.current.forEach(w=>{const img=w?.querySelector('img');if(img&&!img.getAttribute('src')&&img.dataset.src){img.loading='eager';img.src=img.dataset.src}})}
    // Like a real notification, the toast slides in, then gets out of the way.
    const toast=toastRef.current;
    if(toast){if(p<.86)toastAt=0;else if(p>=.91&&!toastAt){toastAt=performance.now();window.clearTimeout(toastTimer);toastTimer=window.setTimeout(request,5050)}toastGone=!!toastAt&&performance.now()-toastAt>5000&&!toast.matches(':hover')}
@@ -832,7 +836,7 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
    const dockY=(1-out3(cl((p-.7)/.12)))*24;
    if(dockRef.current)dockRef.current.style.transform=`translate(-50%,${dockY}px)`;
    // The work arrives together without a separate greeting/minimization interlude.
-   winRefs.current.forEach((w,i)=>{if(!w)return;const t=cl((p-.7-i*.008)/.1),b=out3(t),d=drag.current[i];
+   winRefs.current.forEach((w,i)=>{if(!w)return;const img=w.querySelector<HTMLImageElement>('.dhWinBody img');const t=img&&!img.complete?0:cl((p-.7-i*.008)/.1),b=out3(t),d=drag.current[i];
     w.style.opacity=String(t);w.style.visibility=t>0?'visible':'hidden';
     w.style.transform=`translate(${d.x}px,${d.y+(1-b)*18}px) scale(${L(.98,1,b)})`});
    iconRefs.current.forEach((d)=>{if(!d)return;const t=cl((p-.7)/.14);d.style.opacity=String(t);d.style.transform=`scale(${L(.98,1,out3(t))})`});
@@ -949,11 +953,10 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
   <div className="dhPin">
    <div className="dhCopy" ref={copyRef}>
     <h1>Neha<br/><em>Chinimilli</em></h1>
-    <p><b>I find what makes a product hard to use,</b> decide what to change, and help ship it, most recently at Accenture, Ford Credit, and Ford.</p>
+    <p><b>Turning customer insights into better products.</b><br/>Previously at Accenture and Ford.</p>
     <p className="dhEdu"><i aria-hidden="true"/><span>Computer Science + Supply Chain Management<br/>Michigan State University · 2027</span></p>
     <div className="dhLinks"><a href="#projects">See my work <span aria-hidden="true">↓</span></a><a href="#about">About me</a><a href="Neha_Chinimilli_Resume.pdf" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a></div>
     {onSimple&&<p className="dhQuick">{reduced?'Reduced motion is on.':'Short on time?'} <button type="button" onClick={onSimple}>Switch to Simple view</button></p>}
-    <span className="dhPoke" aria-hidden="true">{isStatic?'tap the lamp, window, or camera':'this is my desk. poke around'} <i>↘</i></span>
    </div>
 
    <div className="dhScene" ref={sceneRef}>
@@ -966,9 +969,7 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
      <div className={`dhWindow ${air%2?'isAjar':''}`} data-tip="Change the time of day" onClick={()=>{manualTod.current=true;setTod(t=>ORDER[(ORDER.indexOf(t)+1)%4]);}}>
       <div className="dhGlass"><GoldenGateView/>{isStatic&&<SanFranciscoSummerView/>}<div className="dhMuntins"/><div className="dhReflect"/><div className="dhGap"/><button type="button" className="dhLatch" tabIndex={-1} data-tip={air%2?'Close the window':'Open the window a crack'} aria-label={air%2?'Close the window':'Open the window a crack'} onClick={e=>{e.stopPropagation();setAir(v=>v+1)}}/></div>
       <div className="dhCurtain" key={Math.ceil(air/2)}/>
-      <div className="dhSill"><div className={`dhSucculent ${watered?'isWatered':''} ${watering?'isWatering':''}`} data-tip={watered?'Water it again':'Water me'} onClick={e=>{e.stopPropagation();setWatering(v=>v+1)}}><SucculentFoliage/><b className="dhBloom"/><b className="dhBloom"/><b className="dhBloom"/>
-       {watering>0&&<span className="dhCan" key={watering}><svg viewBox="0 0 48 30" aria-hidden="true"><defs><linearGradient id="dhCanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dfe4e6"/><stop offset=".5" stopColor="#a9b2b7"/><stop offset="1" stopColor="#7d878d"/></linearGradient></defs><path d="M2 9L14 14" stroke="#8d969b" strokeWidth="2.6" strokeLinecap="round"/><ellipse cx="2" cy="9" rx="2.2" ry="3" fill="#6f787d"/><path d="M14 8H40V27Q27 30 14 27Z" fill="url(#dhCanG)"/><ellipse cx="27" cy="8" rx="13" ry="2.6" fill="#c9d0d3"/><path d="M38 6C48 2 50 18 40 20" fill="none" stroke="#8d969b" strokeWidth="2.4"/></svg><span className="dhDrops"><em/><em/><em/></span></span>}
-      </div></div>
+      <div className="dhSill"/>
      </div>
 
      <SnowGlobe/>
@@ -980,7 +981,6 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
 
      <div className="dhShelf">
       <div className="dhBooks">{BOOKS.map((b,i)=><i key={i} style={{'--c':b.c,'--f':b.f,height:b.h,width:b.w} as React.CSSProperties}>{b.t&&<span>{b.t}</span>}</i>)}<i className="dhLean" style={{'--c':'#e3a88f','--f':'#6b2d1f',height:100,width:20} as React.CSSProperties}/></div>
-      <b className="dhCanvas"/>
       <div className="dhStack"><i style={{'--c':'#3d5a80'} as React.CSSProperties}/><i style={{'--c':'#e8dcc4'} as React.CSSProperties}/><Mustang/></div>
       <div className="dhPothos"><svg viewBox="0 0 90 230" aria-hidden="true"><defs><linearGradient id="dhLeafFace" x1="0" y1="0" x2="1" y2=".5"><stop stopColor="#34523b"/><stop offset=".44" stopColor="#77925b"/><stop offset=".5" stopColor="#abc280"/><stop offset=".56" stopColor="#65824d"/><stop offset="1" stopColor="#385a3c"/></linearGradient></defs><path className="dhVine" d="M40 30C44 70 30 96 36 130S52 180 44 222"/><path className="dhVine" d="M52 30C62 60 66 84 60 110"/>{[[36,48,-30],[44,70,40],[32,94,-40],[40,120,30],[38,148,-35],[48,172,35],[42,198,-30],[46,220,20],[62,56,40],[64,84,-20],[58,106,30]].map(([x,y,r],i)=><g key={i} transform={`translate(${x} ${y}) rotate(${r}) scale(${i%3===0?.88:1} ${i%2?.94:1})`}><path d="M0 5Q-1 2 0-2" fill="none" stroke="#66794c" strokeWidth="1.2"/><path className="dhLeaf" d="M0 0C-12-4-15-18-8-23Q-2-27 0-18Q6-29 13-20C17-10 8-3 0 0Z"/><path d="M0-1Q-2-10 0-18M-1-8L-9-15M-1-11L8-18" fill="none" stroke="#c4d19a" strokeOpacity=".42" strokeWidth=".6"/></g>)}</svg><div className="dhPot"/></div>
       <div className="dhPlank"/><i className="dhBracket"/><i className="dhBracket dhBracketR"/>
@@ -1012,8 +1012,6 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
       <div className="dhMiniBar">{isStatic?<><b>Finder</b><span>File</span><span>Edit</span><span>View</span><time>{time}</time></>:<><b>Neha</b><span>Selected work</span><span>Experience</span></>}</div>
       <div className="dhHello dhHelloMini">{isStatic?<><div className="dhHelloBar"><i/><i/><i/><span>hello.txt</span></div><div className="dhHelloBody"><p>{GREETING[tod]}, i’m neha.</p><small>make yourself at home.</small></div></>:hello}</div>
      </div>
-     <div className="dhSticky dhStickyA">71% → 94% accuracy ✓<small>kohler</small></div>
-     <div className="dhSticky dhStickyB">vanderpump reunion 9pm!!</div>
     </div>
 
     {isStatic&&<>
@@ -1041,24 +1039,20 @@ export default function DeskHero({projects,openCase,onSimple}:{projects:Project[
     {isStatic&&<span id="projects" className="dhAnchor" aria-hidden="true"/>}
     <h2 className="dhOsTitle">Selected work</h2>
     <div className="dhWindows">
-     {projects.map((p,i)=>{const w=WINDOWS[p.id];if(!w)return null;const [x,y]=SLOTS[i]||[10,10];
-      return <article key={p.id} className="dhWin" data-case={p.id} ref={el=>{winRefs.current[i]=el}} onPointerDown={e=>startDrag(i,e)} style={isStatic?undefined:{left:`${x}vw`,top:`${y}vh`}}>
-       <header className="dhWinBar"><i/><i/><i/><span>{CASE_FILES[p.id]}</span></header>
+     {projects.map((p,i)=>{const w=WINDOWS[p.id];if(!w||(!isStatic&&p.id==='marketExpansion'))return null;const [x,y]=SLOTS[i]||[10,10];
+      return <article key={p.id} className={`dhWin ${['fcvf','accenture','kohler'].includes(p.id)?'dhFeatured':'dhAdditional'}`} data-case={p.id} ref={el=>{winRefs.current[i]=el}} onPointerDown={e=>{if(p.id!=='estee')startDrag(i,e)}} style={isStatic?undefined:{left:`${x}vw`,top:`${y}vh`,zIndex:p.id==='estee'&&marketOpen?100:undefined}}>
+       {!isStatic&&p.id==='estee'?<div className="dhEsteeFolder"><button type="button" className="dhMarketFolder" aria-expanded={marketOpen} onClick={()=>setMarketOpen(v=>!v)}><span className="dhMarketFolderIcon" aria-hidden="true">💄</span><span>Estée Lauder Double Wear Foundation</span></button><div className={`dhEsteeFan ${marketOpen?'isOpen':''}`} aria-hidden={!marketOpen} inert={!marketOpen}>{[['PNG','Foundation.png'],['CODE','shade-match.tsx'],['PPT','Estée Lauder executive presentation']].map(([type,label])=><a key={type} href="#/projects/estee" onClick={e=>{setMarketOpen(false);open('estee')(e)}}><span>{label}</span><b className={`dhEsteeFile dhEsteeFile-${type}`}>{type==='PNG'?<img src={asset('project-media/estee-bottle-01.png')} alt=""/>:type==='CODE'?<><i aria-hidden="true">{'</>'}</i><small>TSX</small></>:type}</b></a>)}</div></div>:<><header className="dhWinBar"><i/><i/><i/><span>{CASE_FILES[p.id]}</span></header>
        <a href={`#/projects/${p.id}`} onClick={open(p.id)} draggable={false} className="dhWinBody" aria-label={`Open ${p.title} case study`}>
-        <img src={isStatic?asset(w.img):undefined} data-src={asset(w.img)} alt="" draggable={false} loading="lazy" decoding="async" style={w.pos?{objectPosition:w.pos}:undefined}/>
-        <div className="dhWinCap"><div><h3>{p.title}</h3><small>{p.company.split(' · ')[0]}</small></div><em>{w.note}</em></div>
+        <img src={asset(w.img)} alt="" draggable={false} loading="eager" decoding="async" onLoad={()=>window.dispatchEvent(new Event('resize'))} onError={()=>window.dispatchEvent(new Event('resize'))} style={w.pos?{objectPosition:w.pos}:undefined}/>
+        <div className="dhWinCap"><div><h3>{p.title}</h3><small>{p.company.split(' · ')[0]}</small></div></div>
         <span className="dhCaseCue">View case study <span aria-hidden="true">→</span></span>
-       </a>
+       </a></>}
       </article>})}
     </div>
-    <div className="dhIcons">
-     {[['resume.pdf','PDF','Neha_Chinimilli_Resume.pdf',null],['Commute','iOS','#/projects/commute','commute'],['Bookclub','APP','#/projects/bookclub','bookclub'],['film roll','35MM','#about',null]].map(([label,tag,href,id],i)=>
-      <a key={label} ref={el=>{iconRefs.current[i]=el}} href={href as string} onClick={id?open(id as string):undefined} target={href==='Neha_Chinimilli_Resume.pdf'?'_blank':undefined} rel="noreferrer"><i data-t={tag}/>{label}</a>)}
-    </div>
-    <div className="dhToast" ref={toastRef} role="status"><img src={asset('favicon-32.png')} width={32} height={32} alt=""/><div><b>Neha</b><span>Drag the windows around, or click one to open the case study.</span></div><small>now</small></div>
     <nav className="dhDock" ref={dockRef} aria-label="Dock">
-     {[['Selected work','#projects',G.work,'#e0634f,#b23a2c'],['Experience','#experience',G.exp,'#4f7fd6,#2b4c9a'],['Fun things I built','#fun',G.fun,'#7cc27a,#3f8a45'],['About me','#about',G.about,'#f5b94f,#d9861c'],['Resume','Neha_Chinimilli_Resume.pdf',G.resume,'#f4f1ea,#d8d2c6'],['Email','mailto:chinimi2@msu.edu',G.mail,'#6ec1f2,#2a86d0'],['GitHub','https://github.com/nchinimilli3',null,'#f4f1ea,#d8d2c6'],['LinkedIn','https://www.linkedin.com/in/nchinimilli',G.li,'#3a7dc0,#1d5a96']].map(([label,href,d,bg])=>
+     {[['Experience','#experience',G.exp,'#4f7fd6,#2b4c9a'],['Resume','Neha_Chinimilli_Resume.pdf',G.resume,'#f4f1ea,#d8d2c6'],['Email','mailto:chinimi2@msu.edu',G.mail,'#6ec1f2,#2a86d0'],['GitHub','https://github.com/nchinimilli3',null,'#f4f1ea,#d8d2c6'],['LinkedIn','https://www.linkedin.com/in/nchinimilli',G.li,'#3a7dc0,#1d5a96']].map(([label,href,d,bg])=>
       <a key={label} href={href} target={href.startsWith('http')||href.endsWith('.pdf')?'_blank':undefined} rel="noreferrer" style={{'--bg':`linear-gradient(160deg,${bg})`} as React.CSSProperties} className={label==='Resume'?'dhDockLight':''}>{label==='GitHub'?<GithubGlyph/>:<Glyph d={d as string}/>}<span>{label}</span></a>)}
+     {!isStatic&&<><span className="dhDockDivider" aria-hidden="true"/><a className="dhDockPreview" href="#/projects/marketExpansion" onClick={open('marketExpansion')} aria-label="Open Graze Craze case study"><img src={asset('project-media/graze-scorecard.webp')} alt=""/><b className="dhSafariBadge" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#268ed2" stroke="white" strokeWidth="1"/><path d="M16.8 6.4 13.3 13.3 7.2 17.6 10.7 10.7Z" fill="#fff"/><path d="M16.8 6.4 13.3 13.3 10.7 10.7Z" fill="#f45055"/></svg></b><span>Graze Craze</span></a></>}
     </nav>
    </div>
   </div>
